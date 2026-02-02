@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Conversor de Monedas</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>💱 Conversor de Monedas</h1>
+
+      <form id="converter-form">
+        <!-- Monto a convertir -->
+        <div class="input-group">
+          <label for="amount">Monto:</label>
+          <input
+            type="number"
+            id="amount"
+            placeholder="100"
+            step="0.01"
+            min="0"
+            required
+          />
+        </div>
+
+        <!-- Moneda origen -->
+        <div class="input-group">
+          <label for="from-currency">De:</label>
+          <select id="from-currency" required>
+            <option value="USD">USD - Dólar estadounidense</option>
+            <option value="EUR">EUR - Euro</option>
+            <option value="GBP">GBP - Libra esterlina</option>
+            <option value="JPY">JPY - Yen japonés</option>
+            <option value="CAD">CAD - Dólar canadiense</option>
+            <option value="AUD">AUD - Dólar australiano</option>
+            <option value="CHF">CHF - Franco suizo</option>
+            <option value="CNY">CNY - Yuan chino</option>
+            <option value="MXN">MXN - Peso mexicano</option>
+            <option value="BRL">BRL - Real brasileño</option>
+          </select>
+        </div>
+
+        <!-- Moneda destino -->
+        <div class="input-group">
+          <label for="to-currency">A:</label>
+          <select id="to-currency" required>
+            <option value="EUR">EUR - Euro</option>
+            <option value="USD">USD - Dólar estadounidense</option>
+            <option value="GBP">GBP - Libra esterlina</option>
+            <option value="JPY">JPY - Yen japonés</option>
+            <option value="CAD">CAD - Dólar canadiense</option>
+            <option value="AUD">AUD - Dólar australiano</option>
+            <option value="CHF">CHF - Franco suizo</option>
+            <option value="CNY">CNY - Yuan chino</option>
+            <option value="MXN">MXN - Peso mexicano</option>
+            <option value="BRL">BRL - Real brasileño</option>
+          </select>
+        </div>
+
+        <!-- Botón de convertir -->
+        <button type="submit" class="btn-convert">Convertir</button>
+      </form>
+
+      <!-- Área de resultados -->
+      <div id="result" class="result hidden">
+        <div class="result-main">
+          <span id="result-text"></span>
+        </div>
+        <div class="result-details">
+          <p>Tasa: <span id="exchange-rate"></span></p>
+          <p class="last-update">
+            Última actualización: <span id="last-update"></span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Gráfica de historial -->
+      <div id="chart-container" class="chart-container hidden">
+        <h3>Historial de tasas de cambio</h3>
+
+        <!-- Tabs para seleccionar período -->
+        <div class="chart-tabs">
+          <button class="chart-tab active" data-period="7">7 días</button>
+          <button class="chart-tab" data-period="30">30 días</button>
+          <button class="chart-tab" data-period="365">1 año</button>
+        </div>
+
+        <!-- Canvas donde se dibuja la gráfica -->
+        <canvas id="chart"></canvas>
+      </div>
+
+      <!-- Indicador de carga -->
+      <div id="loading" class="loading hidden">
+        <div class="spinner"></div>
+        <p>Obteniendo tasas de cambio...</p>
+      </div>
+
+      <!-- Mensajes de error -->
+      <div id="error" class="error hidden"></div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
